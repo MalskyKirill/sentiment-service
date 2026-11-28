@@ -71,6 +71,9 @@ grafana:
     enabled: true
     defaultDashboardsEnabled: false
 
+    deploymentStrategy:
+        type: Recreate
+
     persistence:
         enabled: false
 
@@ -81,14 +84,6 @@ grafana:
             enabled: true
             defaultDatasourceEnabled: true
 
-    resources:
-        requests:
-            cpu: 50m
-            memory: 128Mi
-        limits:
-            cpu: 700m
-            memory: 256Mi
-
     startupProbe:
         httpGet:
             path: /api/health
@@ -96,3 +91,11 @@ grafana:
         periodSeconds: 10
         timeoutSeconds: 5
         failureThreshold: 36
+
+    resources:
+        requests:
+            cpu: 100m
+            memory: 256Mi
+        limits:
+            cpu: 700m
+            memory: 512Mi
