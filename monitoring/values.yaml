@@ -86,5 +86,13 @@ grafana:
             cpu: 50m
             memory: 128Mi
         limits:
-            cpu: 300m
+            cpu: 700m
             memory: 256Mi
+
+    startupProbe:
+        httpGet:
+            path: /api/health
+            port: grafana
+        periodSeconds: 10
+        timeoutSeconds: 5
+        failureThreshold: 36
