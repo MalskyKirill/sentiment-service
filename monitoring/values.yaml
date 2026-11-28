@@ -1,0 +1,90 @@
+defaultRules:
+    create: false
+
+alertmanager:
+    enabled: false
+
+nodeExporter:
+    enabled: false
+
+kubeStateMetrics:
+    enabled: false
+
+kubeApiServer:
+    enabled: false
+
+kubelet:
+    enabled: false
+
+kubeControllerManager:
+    enabled: false
+
+kubeScheduler:
+    enabled: false
+
+kubeEtcd:
+    enabled: false
+
+kubeProxy:
+    enabled: false
+
+coreDns:
+    enabled: false
+
+kubeDns:
+    enabled: false
+
+prometheusOperator:
+    resources:
+        requests:
+            cpu: 50m
+            memory: 64Mi
+        limits:
+            cpu: 200m
+            memory: 192Mi
+
+prometheus:
+    enabled: true
+    prometheusSpec:
+        replicas: 1
+        retention: 1d
+        retentionSize: 500MB
+        scrapeInterval: 15s
+
+        serviceDiscoveryRole: EndpointSlice
+
+        serviceMonitorSelector:
+            matchLabels:
+                app: sentiment-service
+
+        serviceMonitorNamespaceSelector: {}
+
+        resources:
+            requests:
+                cpu: 100m
+                memory: 128Mi
+            limits:
+                cpu: 400m
+                memory: 384Mi
+
+grafana:
+    enabled: true
+    defaultDashboardsEnabled: false
+
+    persistence:
+        enabled: false
+
+    sidecar:
+        dashboards:
+            enabled: false
+        datasources:
+            enabled: true
+            defaultDatasourceEnabled: true
+
+    resources:
+        requests:
+            cpu: 50m
+            memory: 128Mi
+        limits:
+            cpu: 300m
+            memory: 256Mi
